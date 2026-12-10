@@ -25,7 +25,7 @@ export default function Movies() {
   return (
     <>
       <h1 className="pb-4 font-display text-4xl">Movies</h1>
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+      <div className="columns-2 gap-4 md:columns-3 lg:columns-4">
         {movies.map((movie) => (
           <MovieCard key={movie.id} movie={movie} />
         ))}

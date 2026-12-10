@@ -1,6 +1,5 @@
 import { Routes, Route, Link } from 'react-router'
 import Home from './components/Home'
-import Movies from './components/movies'
 import Details from './components/Details'
 import logo from './assets/lemon-logo.png'
 
@@ -13,7 +12,6 @@ function App() {
         <div className="flex items-center gap-4">
         <nav className="flex gap-4">
           <Link to="/" className="rounded px-3 py-1 text-lg font-bold transition-colors hover:bg-[#353963] hover:text-[#FFE322]">Home</Link>
-          <Link to="/movies" className="rounded px-3 py-1 text-lg font-bold transition-colors hover:bg-[#353963] hover:text-[#FFE322]">Movies</Link>
         </nav>
         <Link to="/">
           <img src={logo} alt="Lengthy Lemons logo" className="h-12 w-auto" />
@@ -25,7 +23,6 @@ function App() {
     <main className="mx-auto w-full max-w-5xl flex-1 p-4">
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/movies" element={<Movies />} />
         <Route path="/movies/:id" element={<Details />} />
       </Routes>
     </main>
