@@ -85,9 +85,10 @@ export default function Details() {
           ) : (
             reviews.map((review) => (
               <div key={review.id} className="mb-4 rounded bg-[#EAEDF2] p-4 shadow">
-                <p className="font-bold">
-                  {review.user?.name ?? "A critic"}{" "}
-                  <span className="font-normal">🍋 {review.rating}/5</span>
+                <p className="flex items-center gap-1 font-bold">
+                  {review.user?.name ?? "A critic"}
+                  <img src="/lemon-logo.png" alt="" className="ml-2 h-5 w-auto" />
+                  <span className="font-normal">{review.rating}/5</span>
                 </p>
                 <p className="whitespace-pre-line">{review.description}</p>
                 <p className="text-sm">{new Date(review.createdDate).toLocaleDateString()}</p>
