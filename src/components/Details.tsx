@@ -25,10 +25,13 @@ export default function Details() {
     )
   if (!movie) return <p>Loading...</p>
 
-  const reviews = (movie.reviews ?? [])
-    .filter((r) => r.isPublished)
-    .sort((a, b) => b.createdDate.localeCompare(a.createdDate)) // newest first
-  const average = movie.averageRating
+  const reviews = [...(movie.reviews ?? [])].sort((a, b) =>
+  b.createdDate.localeCompare(a.createdDate)
+) // newest first
+  const average =
+    reviews.length > 0
+      ? reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length
+      : null
 
   const details = [
     ["Genre", movie.genre.title],
