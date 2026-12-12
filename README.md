@@ -14,23 +14,8 @@ Built with React, TypeScript, Vite and Tailwind CSS.
 - **Critic reviews:** published reviews with the critic's name, rating and date, newest first
 - **Responsive layout** for phones and desktops
 - **Loading and error states**, with a retry button on the home page
-- **Offline fallback:** if the API can't be reached, the app uses a saved copy of the data
 
-## How it fits together
-
-This is the third part of a three-part system:
-
-1. **Admin app** (ASP.NET Core MVC with Auth0): administrators manage movie data and critics publish reviews.
-2. **API** (ASP.NET Core): serves movies and published reviews as JSON.
-3. **This React app:** the public site that consumes the API.
-
-## Running it locally
-
-### Requirements
-- Node.js
-- (Optional) the Movies API running locally, to see live data
-
-### Steps
+## Running it
 
 ```bash
 npm install
@@ -39,28 +24,26 @@ npm run dev
 
 Then open http://localhost:5173.
 
-### Using the live API (optional)
+No other setup is needed. The app is built to read from the Movies API from my
+earlier sprint, which is a separate project. If that API isn't running, the app
+automatically uses a saved copy of its data in `public/snapshot`, so the whole
+site can still be viewed and used.
 
-1. Start the Movies API. By default the app expects it at
-   `https://localhost:7091/api/MoviesAdminApi`.
-2. Trust the .NET dev certificate once: `dotnet dev-certs https --trust`
-3. Make sure the API's CORS policy allows `http://localhost:5173`.
-4. To use different addresses, create a `.env` file in the project root:
+Movie poster images are loaded from my deployed admin site.
+
+### Connecting to the live API (optional)
+
+If the Movies API is running, the app uses it automatically. By default it
+looks for `https://localhost:7091/api/MoviesAdminApi`. To use a different
+address, create a `.env` file in the project root:
 
 ```
 VITE_API_URL=https://localhost:7091/api/MoviesAdminApi
 VITE_IMAGE_BASE_URL=https://nscc-0303706-moviesadmin-b9abhuerbwgpeeck.westus3-01.azurewebsites.net
 ```
 
-Restart `npm run dev` after changing `.env`.
-
-### No API? No problem
-
-If the API isn't running, the app automatically falls back to a saved copy of
-the data in `public/snapshot`, so the whole site can still be viewed. The
-snapshot is a copy of the API's responses, so it doesn't update on its own.
-
-Movie poster images are loaded from the deployed admin site.
+Restart `npm run dev` after changing `.env`. The API must allow requests from
+`http://localhost:5173` (CORS).
 
 ## Scripts
 
