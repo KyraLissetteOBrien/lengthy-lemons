@@ -42,15 +42,17 @@ export default function Details() {
   ]
 
   return (
-    <div className="grid gap-8 md:grid-cols-3">
+    <div className="grid items-start gap-8 md:grid-cols-3">
       <img
         src={movie.imageUrl.startsWith("http") ? movie.imageUrl : imageBaseUrl + movie.imageUrl}
         alt={`${movie.title} poster`}
         className="w-full rounded"
       />
 
-      <div className="md:col-span-2">
-        <h1 className="font-display text-4xl font-extrabold">{movie.title}</h1>
+      <div className="rounded bg-[#EAEDF2] p-6 shadow md:col-span-2">
+        <h1 className="font-display text-4xl font-bold">
+            {movie.title}
+        </h1>
         <p className="mb-4 flex items-center gap-2 text-lg">
           {average === null ? (
             "No reviews yet"
@@ -77,7 +79,7 @@ export default function Details() {
           <p>No published reviews yet.</p>
         ) : (
           reviews.map((review) => (
-            <div key={review.id} className="mb-4 rounded bg-white p-4 shadow">
+            <div key={review.id} className="mb-4 rounded bg-[#EAEDF2] p-4 shadow">
               <p className="font-bold">
                 {review.user?.name ?? "A critic"}{" "}
                 <span className="font-normal">{review.rating}/5</span>
