@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react"
 import type { Movie } from "../types"
 import MovieCard from "./MovieCard"
-import { API_URL } from "../config"
+import { API_URL, fetchJson } from "../config"
 
 // make genre text comparable: trim, lowercase, collapse repeated spaces
 const norm = (s: string) => s.trim().toLowerCase().replace(/\s+/g, " ")
@@ -15,16 +15,11 @@ export default function Home() {
   const [sort, setSort] = useState("title")
 
   useEffect(() => {
-    fetch(API_URL)
-      .then((r) => {
-        if (!r.ok) throw new Error("Request failed: " + r.status)
-        return r.json()
-      })
-      .then((data: Movie[]) => setMovies(data))
+    fetchJson<Movie[]>(API_URL, "/snapshot/movies.json")
+      .then((data) => setMovies(data))
       .catch((err) => setError(err.message))
   }, [attempt])
 
-  // list of [key, label] pairs for the dropdown, with duplicates merged
   const genres = useMemo(() => {
     const seen = new Map<string, string>()
     for (const m of movies ?? []) {

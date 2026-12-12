@@ -2,6 +2,7 @@ import { Routes, Route, Link } from 'react-router'
 import Home from './components/Home'
 import Details from './components/Details'
 import logo from './assets/lemon-logo.png'
+import NotFound from './components/NotFound'
 
 function App() {
   return (
@@ -24,6 +25,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/movies/:id" element={<Details />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </main>
 
