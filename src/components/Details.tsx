@@ -87,7 +87,7 @@ export default function Details() {
               <div key={review.id} className="mb-4 rounded bg-[#EAEDF2] p-4 shadow">
                 <p className="font-bold">
                   {review.user?.name ?? "A critic"}{" "}
-                  <span className="font-normal">{review.rating}/5</span>
+                  <span className="font-normal">🍋 {review.rating}/5</span>
                 </p>
                 <p className="whitespace-pre-line">{review.description}</p>
                 <p className="text-sm">{new Date(review.createdDate).toLocaleDateString()}</p>
