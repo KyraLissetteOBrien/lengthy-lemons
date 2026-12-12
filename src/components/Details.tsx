@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react"
 import { useParams } from "react-router"
 import type { Movie } from "../types"
+import Stars from "./Stars"
 
 const apiUrl = "https://localhost:7091/api/MoviesAdminApi" // API endpoint for movies
 const imageBaseUrl = "https://nscc-0303706-moviesadmin-b9abhuerbwgpeeck.westus3-01.azurewebsites.net"
@@ -50,8 +51,15 @@ export default function Details() {
 
       <div className="md:col-span-2">
         <h1 className="font-display text-4xl font-extrabold">{movie.title}</h1>
-        <p className="mb-4 text-lg">
-          {average === null ? "No reviews yet" : `${average.toFixed(1)} out of 5`}
+        <p className="mb-4 flex items-center gap-2 text-lg">
+          {average === null ? (
+            "No reviews yet"
+          ) : (
+            <>
+              <Stars rating={average} />
+              <span>{Number(average.toFixed(1))} out of 5</span>
+            </>
+          )}
         </p>
         <dl className="space-y-3">
           {details.map(([label, value]) => (
@@ -72,7 +80,7 @@ export default function Details() {
             <div key={review.id} className="mb-4 rounded bg-white p-4 shadow">
               <p className="font-bold">
                 {review.user?.name ?? "A critic"}{" "}
-                <span className="font-normal">gave it {review.rating} out of 5</span>
+                <span className="font-normal">{review.rating}/5</span>
               </p>
               <p className="whitespace-pre-line">{review.description}</p>
               <p className="text-sm">{new Date(review.createdDate).toLocaleDateString()}</p>

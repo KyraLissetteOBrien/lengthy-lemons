@@ -17,10 +17,14 @@ export default function MovieCard({ movie }: { movie: Movie }) {
         className="w-full rounded"
       />
       <p className="text-center text-sm">
-      {typeof movie.averageRating === "number"
-        ? `${movie.averageRating.toFixed(1)} out of 5`
-        : "No reviews yet"}
-    </p>
+  {typeof movie.averageRating === "number" ? (
+    <>
+      <span className="text-amber-500">★</span> {Number(movie.averageRating.toFixed(1))} out of 5
+    </>
+  ) : (
+    "No reviews yet"
+  )}
+</p>
     </Link>
   )
 }
