@@ -68,3 +68,9 @@ src/
 public/
   snapshot/         Saved API data used when the API is unavailable
 ```
+
+## Screenshots
+<img width="1091" height="653" alt="image" src="https://github.com/user-attachments/assets/cdaedd34-f98c-4d3f-a626-fcf724fb2e2a" />
+<img width="1093" height="518" alt="image" src="https://github.com/user-attachments/assets/f030d337-b7f7-4092-ba99-3792a90b0f08" />
+
+
